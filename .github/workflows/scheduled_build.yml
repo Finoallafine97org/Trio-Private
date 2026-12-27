@@ -1,0 +1,18 @@
+
+name: Scheduled Trio sync and build
+
+on:
+  schedule:
+    - cron: "44 6 * * 0"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  weekly:
+    name: Weekly upstream sync and build
+    uses: ./.github/workflows/build_trio.yml
+    with:
+      run_type: weekly
+    secrets: inherit
